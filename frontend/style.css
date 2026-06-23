@@ -10,7 +10,10 @@
   --border: #e5e2dc;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
 
 body {
   font-family: 'Inter', sans-serif;

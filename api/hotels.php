@@ -65,7 +65,7 @@ function fetchHotels(): array {
     }
 
     $lines  = array_filter(explode("\n", str_replace("\r\n", "\n", $csv)));
-    $rows   = array_map('str_getcsv', $lines);
+    $rows   = array_map(fn($l) => str_getcsv($l, ',', '"', '\\'), $lines);
     $header = array_map('trim', array_shift($rows));
 
     $hotels = [];
