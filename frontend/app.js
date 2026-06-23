@@ -78,9 +78,10 @@
     return '#c0392b';
   }
 
-  // ── Table ──────────────────────────────────────────────────────────
+  // ── Render (dispatches to table + cards) ──────────────────────────
   function renderTable(hotels) {
     const wrap    = document.getElementById('table-wrap');
+    const cards   = document.getElementById('cards-wrap');
     const loading = document.getElementById('loading');
     const empty   = document.getElementById('empty-state');
 
@@ -88,32 +89,31 @@
 
     if (!hotels.length) {
       wrap.style.display = 'none';
+      cards.style.display = 'none';
       empty.classList.add('visible');
       return;
     }
 
     empty.classList.remove('visible');
     wrap.style.display = 'block';
+    cards.style.display = 'block';
 
     const sorted = [...hotels].sort((a, b) => parseFloat(b.final_score) - parseFloat(a.final_score));
-    const catHeaders = CATEGORIES.map(c => `<th class="col-score">${c.label}</th>`).join('');
 
+    // ── Desktop: Table ────────────────────────────────────────────────
+    const catHeaders = CATEGORIES.map(c => `<th class="col-score">${c.label}</th>`).join('');
     const rows = sorted.map((h, i) => {
       const final      = parseFloat(h.final_score);
       const finalStr   = isNaN(final) ? '–' : final.toFixed(1);
       const finalColor = scoreHex(final);
       const catCells   = CATEGORIES.map(c => {
         const v = parseFloat(h[c.key]);
-        const d = isNaN(v) ? '–' : v.toFixed(1);
-        return `<td class="col-score" style="${scoreStyle(v, 10)}">${d}</td>`;
+        return `<td class="col-score" style="${scoreStyle(v, 10)}">${isNaN(v) ? '–' : v.toFixed(1)}</td>`;
       }).join('');
       const ort = h.ort ? `<span class="hotel-location">${escHtml(h.ort)}</span>` : '';
       return `<tr class="${i % 2 === 0 ? 'row-even' : 'row-odd'}">
         <td class="col-rank">${i + 1}</td>
-        <td class="col-name">
-          <span class="hotel-name">${escHtml(h.hotelname)}</span>
-          ${ort}
-        </td>
+        <td class="col-name"><span class="hotel-name">${escHtml(h.hotelname)}</span>${ort}</td>
         ${catCells}
         <td class="col-final"><span class="score-badge-cell" style="background:${finalColor}">${finalStr}</span></td>
       </tr>`;
@@ -121,16 +121,41 @@
 
     wrap.innerHTML = `
       <table id="hotel-table">
-        <thead>
-          <tr>
-            <th class="col-rank">#</th>
-            <th class="col-name">Hotel</th>
-            ${catHeaders}
-            <th class="col-final">Score</th>
-          </tr>
-        </thead>
+        <thead><tr>
+          <th class="col-rank">#</th>
+          <th class="col-name">Hotel</th>
+          ${catHeaders}
+          <th class="col-final">Score</th>
+        </tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
+
+    // ── Mobile: Cards ─────────────────────────────────────────────────
+    cards.innerHTML = sorted.map((h, i) => {
+      const final      = parseFloat(h.final_score);
+      const finalStr   = isNaN(final) ? '–' : final.toFixed(1);
+      const finalColor = scoreHex(final);
+      const catGrid    = CATEGORIES.map(c => {
+        const v = parseFloat(h[c.key]);
+        const d = isNaN(v) ? '–' : v.toFixed(1);
+        return `<div class="mcard-cat">
+          <span class="mcard-cat-label">${c.label}</span>
+          <span class="mcard-cat-val" style="${scoreStyle(v, 10)}">${d}</span>
+        </div>`;
+      }).join('');
+
+      return `<div class="mcard">
+        <div class="mcard-header">
+          <div class="mcard-rank">${i + 1}</div>
+          <div class="mcard-info">
+            <span class="mcard-name">${escHtml(h.hotelname)}</span>
+            ${h.ort ? `<span class="mcard-loc">${escHtml(h.ort)}${h.land ? ', ' + escHtml(h.land) : ''}</span>` : ''}
+          </div>
+          <span class="score-badge-cell" style="background:${finalColor};font-size:0.9rem;padding:5px 10px">${finalStr}</span>
+        </div>
+        <div class="mcard-cats">${catGrid}</div>
+      </div>`;
+    }).join('');
   }
 
   // ── Leaflet map ────────────────────────────────────────────────────

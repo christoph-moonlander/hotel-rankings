@@ -27,172 +27,13 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* ── Score badge ── */
+/* ── Score badge (hero) ── */
 .score-badge {
   font-family: 'Playfair Display', serif;
   font-size: 2rem;
   font-weight: 700;
   color: var(--gold);
   line-height: 1;
-}
-
-/* ── Star display ── */
-.stars {
-  color: var(--gold);
-  letter-spacing: 2px;
-}
-
-/* ── Table wrapper ── */
-#table-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--border);
-}
-
-/* ── Table ── */
-#hotel-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.78rem;
-  table-layout: auto;
-}
-#hotel-table thead tr {
-  border-bottom: 2px solid var(--dark);
-}
-#hotel-table th {
-  padding: 8px 10px;
-  text-align: left;
-  font-size: 0.6rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #999;
-  font-weight: 500;
-  white-space: nowrap;
-}
-#hotel-table th.col-score,
-#hotel-table th.col-rank,
-#hotel-table th.col-final {
-  text-align: right;
-}
-#hotel-table td {
-  padding: 7px 10px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
-#hotel-table tr.row-even { background: #fff; }
-#hotel-table tr.row-odd  { background: #fafaf8; }
-#hotel-table tbody tr:hover { background: #f3f0eb; }
-
-/* flexible columns */
-.col-name { max-width: 200px; overflow: hidden; }
-
-/* fixed-width columns */
-.col-rank  { width: 30px; text-align: right; color: #bbb; font-size: 0.7rem; white-space: nowrap; }
-.col-score { width: 52px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.col-final { width: 70px; text-align: right; white-space: nowrap; border-left: 1px solid var(--border); }
-
-.hotel-name {
-  display: block;
-  font-weight: 500;
-  color: #111;
-}
-.hotel-location {
-  display: block;
-  font-size: 0.68rem;
-  color: #aaa;
-  margin-top: 1px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ── Final score badge ── */
-.score-badge-cell {
-  display: inline-block;
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  padding: 3px 7px;
-  border-radius: 3px;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-/* ── Filter pills ── */
-.filter-pill {
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  white-space: nowrap;
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.45rem 1.1rem;
-  background: transparent;
-  color: #555;
-}
-.filter-pill:hover,
-.filter-pill.active {
-  background: var(--dark);
-  border-color: var(--dark);
-  color: #fff;
-}
-
-/* ── Map ── */
-#map {
-  height: 480px;
-  border: 1px solid var(--border);
-  background: #f5f3ef;
-}
-#map-status {
-  min-height: 1.2em;
-}
-
-/* ── Leaflet custom pin ── */
-.map-pin {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  cursor: pointer;
-}
-
-/* ── Map popup ── */
-.map-popup {
-  font-family: 'Inter', sans-serif;
-  min-width: 150px;
-}
-.map-popup strong {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 2px;
-  color: #111;
-}
-.map-popup-loc {
-  display: block;
-  font-size: 11px;
-  color: #888;
-  margin-bottom: 4px;
-}
-.map-popup-score {
-  font-size: 20px;
-  font-weight: 700;
-  font-family: 'Playfair Display', serif;
-}
-.map-popup-score small {
-  font-size: 11px;
-  color: #aaa;
-  font-family: 'Inter', sans-serif;
-  font-weight: 400;
 }
 
 /* ── Section divider ── */
@@ -217,7 +58,230 @@ body {
   font-weight: 500;
 }
 
+/* ── Filter pills ── */
+.filter-pill {
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  color: #555;
+}
+.filter-pill:hover,
+.filter-pill.active {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #fff;
+}
+
+/* ── Map ── */
+#map {
+  height: 480px;
+  border: 1px solid var(--border);
+  background: #f5f3ef;
+}
+#map-status { min-height: 1.2em; }
+
+/* ── Leaflet custom pin ── */
+.map-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+}
+
+/* ── Map popup ── */
+.map-popup { font-family: 'Inter', sans-serif; min-width: 150px; }
+.map-popup strong { display: block; font-size: 13px; margin-bottom: 2px; color: #111; }
+.map-popup-loc { display: block; font-size: 11px; color: #888; margin-bottom: 4px; }
+.map-popup-score { font-size: 20px; font-weight: 700; font-family: 'Playfair Display', serif; }
+.map-popup-score small { font-size: 11px; color: #aaa; font-family: 'Inter', sans-serif; font-weight: 400; }
+
+/* ── Final score badge ── */
+.score-badge-cell {
+  display: inline-block;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
 /* ── Empty state ── */
 #empty-state { display: none; }
 #empty-state.visible { display: block; }
 
+/* ═══════════════════════════════════════════
+   DESKTOP TABLE (hidden on mobile)
+═══════════════════════════════════════════ */
+#cards-wrap  { display: none !important; }
+#table-wrap  { display: block; }
+
+#table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+}
+
+#hotel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  table-layout: auto;
+}
+#hotel-table thead tr { border-bottom: 2px solid var(--dark); }
+#hotel-table th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #999;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#hotel-table th.col-score,
+#hotel-table th.col-rank,
+#hotel-table th.col-final { text-align: right; }
+#hotel-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+#hotel-table tr.row-even { background: #fff; }
+#hotel-table tr.row-odd  { background: #fafaf8; }
+#hotel-table tbody tr:hover { background: #f3f0eb; }
+
+.col-name  { max-width: 200px; overflow: hidden; }
+.col-rank  { width: 30px; text-align: right; color: #bbb; font-size: 0.7rem; white-space: nowrap; }
+.col-score { width: 52px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.col-final { width: 70px; text-align: right; white-space: nowrap; border-left: 1px solid var(--border); }
+
+.hotel-name {
+  display: block;
+  font-weight: 500;
+  color: #111;
+}
+.hotel-location {
+  display: block;
+  font-size: 0.68rem;
+  color: #aaa;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE CARDS (hidden on desktop)
+═══════════════════════════════════════════ */
+#cards-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.mcard {
+  background: #fff;
+  padding: 14px 16px;
+}
+
+.mcard-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mcard-rank {
+  flex-shrink: 0;
+  width: 24px;
+  font-size: 0.7rem;
+  color: #bbb;
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+  text-align: right;
+}
+
+.mcard-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mcard-name {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #111;
+  line-height: 1.3;
+}
+
+.mcard-loc {
+  display: block;
+  font-size: 0.72rem;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+.mcard-cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.mcard-cat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.mcard-cat-label {
+  font-size: 0.65rem;
+  color: #999;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mcard-cat-val {
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+═══════════════════════════════════════════ */
+@media (max-width: 767px) {
+  /* Switch to card layout */
+  #table-wrap  { display: none !important; }
+  #cards-wrap  { display: flex !important; }
+
+  /* Smaller map */
+  #map { height: 280px; }
+
+  /* More compact hero */
+  .hero-title { letter-spacing: -0.03em; }
+}
