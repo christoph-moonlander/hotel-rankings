@@ -1,0 +1,16 @@
+# Credentials & secrets
+.env
+*.env
+config.local.php
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log

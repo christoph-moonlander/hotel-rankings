@@ -1,0 +1,162 @@
+/* ── Custom additions on top of Tailwind CDN ── */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8d19a;
+  --dark: #0f0f0f;
+  --card-bg: #ffffff;
+  --border: #e5e2dc;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #fafaf8;
+  color: #1a1a1a;
+}
+
+/* ── Hero ── */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: -0.02em;
+}
+
+/* ── Score badge ── */
+.score-badge {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+/* ── Star display ── */
+.stars {
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+/* ── Hotel card ── */
+.hotel-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hotel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.09);
+}
+.hotel-card img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* ── Filter pills ── */
+.filter-pill {
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.45rem 1.1rem;
+  background: transparent;
+  color: #555;
+}
+.filter-pill:hover,
+.filter-pill.active {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #fff;
+}
+
+/* ── Map ── */
+#map {
+  height: 460px;
+  border: 1px solid var(--border);
+}
+
+/* ── Section divider ── */
+.divider {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto;
+}
+
+/* ── Top bar line ── */
+.top-bar {
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Fade-in animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hotel-card { animation: fadeUp 0.35s ease both; }
+
+/* ── Category tag ── */
+.category-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+  font-weight: 500;
+}
+
+/* ── Empty state ── */
+#empty-state { display: none; }
+#empty-state.visible { display: block; }
+
+/* ── Category breakdown ── */
+.category-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.cat-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+}
+.cat-label {
+  font-size: 0.68rem;
+  color: #999;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cat-value {
+  font-size: 0.72rem;
+  color: #555;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bar-track {
+  height: 4px;
+  background: #ede9e3;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ── Score badge color overrides ── */
+.score-badge.text-emerald-700 { color: #2d6a4f; }
+.score-badge.text-emerald-500 { color: #52b788; }
+.score-badge.text-amber-500   { color: #c9a84c; }
+.score-badge.text-red-500     { color: #c0392b; }
