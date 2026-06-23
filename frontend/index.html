@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css" />
   <script>
     window.API_URL = '/api/hotels.php';
+    window.GOOGLE_MAPS_API_KEY = 'YOUR_GOOGLE_MAPS_API_KEY';
   </script>
 </head>
 <body class="min-h-screen">
@@ -49,6 +50,12 @@
         <p class="text-xs uppercase tracking-widest text-gray-400 mt-1">Länder</p>
       </div>
     </div>
+  </section>
+
+  <!-- ── Map ─────────────────────────────────────────────────────── -->
+  <section class="px-6 md:px-16 pb-10" id="map-section">
+    <div id="map"></div>
+    <p id="map-status" class="text-xs text-gray-400 mt-2 text-center"></p>
   </section>
 
   <!-- ── Filter ───────────────────────────────────────────────────── -->
@@ -94,5 +101,18 @@
   </footer>
 
   <script src="app.js"></script>
+  <script>
+    (function () {
+      if (!window.GOOGLE_MAPS_API_KEY || window.GOOGLE_MAPS_API_KEY === 'YOUR_GOOGLE_MAPS_API_KEY') {
+        document.getElementById('map').style.display = 'none';
+        document.getElementById('map-status').textContent = 'Karte nicht verfügbar – Google Maps API Key fehlt.';
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + window.GOOGLE_MAPS_API_KEY + '&callback=initMap&loading=async';
+      s.async = true; s.defer = true;
+      document.head.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

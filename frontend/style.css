@@ -121,8 +121,12 @@ body {
 
 /* ── Map ── */
 #map {
-  height: 460px;
+  height: 480px;
   border: 1px solid var(--border);
+  background: #f5f3ef;
+}
+#map-status {
+  min-height: 1.2em;
 }
 
 /* ── Section divider ── */
