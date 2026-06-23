@@ -42,21 +42,61 @@ body {
   letter-spacing: 2px;
 }
 
-/* ── Hotel card ── */
-.hotel-card {
-  background: var(--card-bg);
+/* ── Table wrapper ── */
+#table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
-  border-radius: 0;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
-.hotel-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.09);
-}
-.hotel-card img {
-  aspect-ratio: 16/9;
-  object-fit: cover;
+
+/* ── Table ── */
+#hotel-table {
   width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+#hotel-table thead tr {
+  border-bottom: 2px solid var(--dark);
+}
+#hotel-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#hotel-table th.col-score,
+#hotel-table th.col-rank,
+#hotel-table th.col-final {
+  text-align: right;
+}
+#hotel-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+#hotel-table tr.row-even { background: #fff; }
+#hotel-table tr.row-odd  { background: #fafaf8; }
+#hotel-table tbody tr:hover { background: #f3f0eb; }
+
+.col-rank  { width: 36px; text-align: right; color: #bbb; font-size: 0.72rem; }
+.col-name  { min-width: 180px; }
+.col-location { white-space: nowrap; color: #666; }
+.col-score { text-align: right; width: 72px; font-variant-numeric: tabular-nums; }
+.col-final {
+  text-align: right;
+  width: 64px;
+  font-size: 1rem;
+  font-family: 'Playfair Display', serif;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--border);
+}
+.hotel-name {
+  font-weight: 500;
+  color: #111;
 }
 
 /* ── Filter pills ── */
@@ -98,14 +138,7 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-/* ── Fade-in animation ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.hotel-card { animation: fadeUp 0.35s ease both; }
-
-/* ── Category tag ── */
+/* ── Category tag (hero) ── */
 .category-tag {
   font-size: 0.65rem;
   letter-spacing: 0.1em;
@@ -118,48 +151,3 @@ body {
 #empty-state { display: none; }
 #empty-state.visible { display: block; }
 
-/* ── Category breakdown ── */
-.category-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border-top: 1px solid var(--border);
-  padding-top: 14px;
-}
-.cat-row {
-  display: grid;
-  grid-template-columns: 72px 1fr 28px;
-  align-items: center;
-  gap: 8px;
-}
-.cat-label {
-  font-size: 0.68rem;
-  color: #999;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cat-value {
-  font-size: 0.72rem;
-  color: #555;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.bar-track {
-  height: 4px;
-  background: #ede9e3;
-  border-radius: 2px;
-  overflow: hidden;
-}
-.bar-fill {
-  height: 100%;
-  border-radius: 2px;
-  transition: width 0.4s ease;
-}
-
-/* ── Score badge color overrides ── */
-.score-badge.text-emerald-700 { color: #2d6a4f; }
-.score-badge.text-emerald-500 { color: #52b788; }
-.score-badge.text-amber-500   { color: #c9a84c; }
-.score-badge.text-red-500     { color: #c0392b; }

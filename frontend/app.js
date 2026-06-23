@@ -4,17 +4,16 @@
   'use strict';
 
   const CATEGORIES = [
-    { key: 'ambiente',   label: 'Ambiente'    },
-    { key: 'room',       label: 'Room'        },
-    { key: 'dining',     label: 'Dining'      },
-    { key: 'service',    label: 'Service'     },
-    { key: 'spa_fitness',label: 'Spa / Fitness'},
-    { key: 'quietness',  label: 'Quietness'   },
-    { key: 'it_factor',  label: 'It-Factor'   },
+    { key: 'ambiente',    label: 'Ambiente'     },
+    { key: 'room',        label: 'Room'         },
+    { key: 'dining',      label: 'Dining'       },
+    { key: 'service',     label: 'Service'      },
+    { key: 'spa_fitness', label: 'Spa / Fitness'},
+    { key: 'quietness',   label: 'Quietness'    },
+    { key: 'it_factor',   label: 'It-Factor'    },
   ];
-  const MAX_SCORE = 70; // 7 categories × 10
+  const MAX_SCORE = 70;
 
-  // ── State ──────────────────────────────────────────────────────────
   let allHotels = [];
 
   // ── Fetch ──────────────────────────────────────────────────────────
@@ -23,28 +22,23 @@
       const res = await fetch(window.API_URL);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      // Filter out empty rows (no hotelname)
       allHotels = data.filter(h => h.hotelname && h.hotelname.trim() !== '');
     } catch (e) {
       document.getElementById('loading').textContent = 'Daten konnten nicht geladen werden.';
       console.error('Hotels fetch error:', e);
       return;
     }
-
     updateStats(allHotels);
-    renderCards(allHotels);
+    renderTable(allHotels);
   }
 
   // ── Stats ──────────────────────────────────────────────────────────
   function updateStats(hotels) {
     document.getElementById('stat-count').textContent = hotels.length;
-
     const scores = hotels.map(h => parseFloat(h.final_score)).filter(v => !isNaN(v));
     const avg = scores.length
-      ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1)
-      : '–';
+      ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : '–';
     document.getElementById('stat-avg').textContent = avg;
-
     const countries = new Set(hotels.map(h => h.land).filter(Boolean));
     document.getElementById('stat-countries').textContent = countries.size;
   }
@@ -53,7 +47,6 @@
   function applyFilter(value) {
     if (value === 'all') return allHotels;
     if (value === 'below35') return allHotels.filter(h => parseFloat(h.final_score) <= 34);
-
     const min = parseInt(value, 10);
     const max = min === 55 ? MAX_SCORE : min + 9;
     return allHotels.filter(h => {
@@ -62,97 +55,79 @@
     });
   }
 
-  // ── Score → stars (out of 70) ──────────────────────────────────────
-  function toStars(score) {
-    const n = parseFloat(score);
-    if (isNaN(n)) return '';
-    const pct = n / MAX_SCORE;
-    const filled = Math.round(pct * 5);
-    return '★'.repeat(Math.max(0, filled)) + '☆'.repeat(Math.max(0, 5 - filled));
-  }
-
-  // ── Score color class ──────────────────────────────────────────────
-  function scoreColorClass(score) {
-    const s = parseFloat(score);
-    if (s >= 55) return 'text-emerald-700';
-    if (s >= 45) return 'text-emerald-500';
-    if (s >= 35) return 'text-amber-500';
-    return 'text-red-500';
-  }
-
-  // ── Mini progress bar for category ────────────────────────────────
-  function categoryBar(val) {
+  // ── Score cell color ───────────────────────────────────────────────
+  function scoreStyle(val, max) {
     const v = parseFloat(val);
-    const pct = isNaN(v) ? 0 : Math.min(100, (v / 10) * 100);
-    const color = v >= 8 ? '#2d6a4f' : v >= 6 ? '#52b788' : v >= 4 ? '#c9a84c' : '#c0392b';
-    return `
-      <div class="bar-track">
-        <div class="bar-fill" style="width:${pct}%;background:${color}"></div>
-      </div>`;
+    if (isNaN(v)) return '';
+    const pct = v / max;
+    if (pct >= 0.85) return 'color:#1a5c3a;font-weight:600';
+    if (pct >= 0.70) return 'color:#2d8a5e;font-weight:600';
+    if (pct >= 0.55) return 'color:#c9a84c;font-weight:600';
+    if (pct >= 0.40) return 'color:#b05a1a';
+    return 'color:#c0392b';
   }
 
-  // ── Cards ──────────────────────────────────────────────────────────
-  function renderCards(hotels) {
-    const grid    = document.getElementById('hotel-grid');
+  // ── Table ──────────────────────────────────────────────────────────
+  function renderTable(hotels) {
+    const wrap   = document.getElementById('table-wrap');
     const loading = document.getElementById('loading');
-    const empty   = document.getElementById('empty-state');
+    const empty  = document.getElementById('empty-state');
 
     loading.style.display = 'none';
 
     if (!hotels.length) {
-      grid.style.display = 'none';
+      wrap.style.display = 'none';
       empty.classList.add('visible');
       return;
     }
 
     empty.classList.remove('visible');
-    grid.style.display = 'grid';
+    wrap.style.display = 'block';
 
     const sorted = [...hotels].sort((a, b) => parseFloat(b.final_score) - parseFloat(a.final_score));
 
-    grid.innerHTML = sorted.map((h, i) => {
-      const score    = parseFloat(h.final_score);
-      const scoreStr = isNaN(score) ? '–' : score.toFixed(1);
-      const stars    = toStars(score);
-      const colorCls = scoreColorClass(score);
+    const catHeaders = CATEGORIES.map(c =>
+      `<th class="col-score">${c.label}</th>`
+    ).join('');
 
-      const categoryRows = CATEGORIES.map(cat => {
-        const val = h[cat.key];
-        const num = parseFloat(val);
-        const display = isNaN(num) ? '–' : num % 1 === 0 ? num.toFixed(0) : num.toFixed(1);
-        return `
-          <div class="cat-row">
-            <span class="cat-label">${cat.label}</span>
-            ${categoryBar(val)}
-            <span class="cat-value">${display}</span>
-          </div>`;
+    const rows = sorted.map((h, i) => {
+      const final = parseFloat(h.final_score);
+      const finalStr = isNaN(final) ? '–' : final % 1 === 0 ? final.toFixed(0) : final.toFixed(1);
+
+      const catCells = CATEGORIES.map(c => {
+        const v = parseFloat(h[c.key]);
+        const display = isNaN(v) ? '–' : v % 1 === 0 ? v.toFixed(0) : v.toFixed(1);
+        return `<td class="col-score" style="${scoreStyle(v, 10)}">${display}</td>`;
       }).join('');
 
-      return `
-        <article class="hotel-card bg-white" style="animation-delay:${i * 30}ms">
-          <div class="p-6">
-            <!-- Header -->
-            <div class="flex items-start justify-between gap-4 mb-4">
-              <div class="min-w-0">
-                <h2 class="font-semibold text-gray-900 text-base leading-snug">${escHtml(h.hotelname)}</h2>
-                <p class="text-sm text-gray-400 mt-0.5">${escHtml([h.ort, h.land].filter(Boolean).join(', ') || '–')}</p>
-              </div>
-              <div class="text-right flex-shrink-0">
-                <span class="score-badge ${colorCls}">${scoreStr}</span>
-                <p class="text-xs text-gray-400 mt-0.5">/ ${MAX_SCORE}</p>
-              </div>
-            </div>
+      const rowClass = i % 2 === 0 ? 'row-even' : 'row-odd';
 
-            <!-- Stars -->
-            <p class="stars text-sm mb-5">${stars}</p>
-
-            <!-- Category breakdown -->
-            <div class="category-grid">
-              ${categoryRows}
-            </div>
-          </div>
-        </article>`;
+      return `<tr class="${rowClass}">
+        <td class="col-rank">${i + 1}</td>
+        <td class="col-name">
+          <span class="hotel-name">${escHtml(h.hotelname)}</span>
+        </td>
+        <td class="col-location">${escHtml(h.ort || '–')}</td>
+        <td class="col-location">${escHtml(h.land || '–')}</td>
+        ${catCells}
+        <td class="col-final" style="${scoreStyle(final, MAX_SCORE)}">${finalStr}</td>
+      </tr>`;
     }).join('');
+
+    wrap.innerHTML = `
+      <table id="hotel-table">
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th class="col-name">Hotel</th>
+            <th class="col-location">Ort</th>
+            <th class="col-location">Land</th>
+            ${catHeaders}
+            <th class="col-final">Score</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
   }
 
   // ── Filter wiring ──────────────────────────────────────────────────
@@ -160,21 +135,16 @@
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const filtered = applyFilter(btn.dataset.filter);
-      renderCards(filtered);
+      renderTable(applyFilter(btn.dataset.filter));
     });
   });
 
   // ── Helpers ────────────────────────────────────────────────────────
   function escHtml(str) {
     return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  // ── Init ───────────────────────────────────────────────────────────
   loadHotels();
 })();
