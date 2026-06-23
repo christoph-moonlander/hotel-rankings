@@ -4,13 +4,13 @@
   'use strict';
 
   const CATEGORIES = [
-    { key: 'ambiente',    label: 'Ambiente'     },
-    { key: 'room',        label: 'Room'         },
-    { key: 'dining',      label: 'Dining'       },
-    { key: 'service',     label: 'Service'      },
-    { key: 'spa_fitness', label: 'Spa / Fitness'},
-    { key: 'quietness',   label: 'Quietness'    },
-    { key: 'it_factor',   label: 'It-Factor'    },
+    { key: 'ambiente',    label: 'Ambiente' },
+    { key: 'room',        label: 'Room'     },
+    { key: 'dining',      label: 'Dining'   },
+    { key: 'service',     label: 'Service'  },
+    { key: 'spa_fitness', label: 'Spa'      },
+    { key: 'quietness',   label: 'Quiet.'   },
+    { key: 'it_factor',   label: 'It-Factor'},
   ];
   const MAX_SCORE   = 70;
   const GEO_CACHE_KEY = 'hotel_geo_v3';
@@ -100,10 +100,11 @@
 
     const rows = sorted.map((h, i) => {
       const final    = parseFloat(h.final_score);
-      const finalStr = isNaN(final) ? '–' : final % 1 === 0 ? final.toFixed(0) : final.toFixed(1);
+      const finalStr = isNaN(final) ? '–' : final.toFixed(1);
+      const finalColor = scoreHex(final);
       const catCells = CATEGORIES.map(c => {
         const v = parseFloat(h[c.key]);
-        const d = isNaN(v) ? '–' : v % 1 === 0 ? v.toFixed(0) : v.toFixed(1);
+        const d = isNaN(v) ? '–' : v.toFixed(1);
         return `<td class="col-score" style="${scoreStyle(v, 10)}">${d}</td>`;
       }).join('');
       return `<tr class="${i % 2 === 0 ? 'row-even' : 'row-odd'}">
@@ -111,7 +112,7 @@
         <td class="col-name"><span class="hotel-name">${escHtml(h.hotelname)}</span></td>
         <td class="col-location">${escHtml(h.ort || '–')}</td>
         ${catCells}
-        <td class="col-final" style="${scoreStyle(final, MAX_SCORE)}">${finalStr}</td>
+        <td class="col-final"><span class="score-badge-cell" style="background:${finalColor}">${finalStr}</span></td>
       </tr>`;
     }).join('');
 
