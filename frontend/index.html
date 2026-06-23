@@ -10,9 +10,10 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Custom styles -->
   <link rel="stylesheet" href="style.css" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script>
     window.API_URL = '/api/hotels.php';
-    window.GOOGLE_MAPS_API_KEY = 'YOUR_GOOGLE_MAPS_API_KEY';
   </script>
 </head>
 <body class="min-h-screen">
@@ -100,19 +101,8 @@
     </div>
   </footer>
 
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
-  <script>
-    (function () {
-      if (!window.GOOGLE_MAPS_API_KEY || window.GOOGLE_MAPS_API_KEY === 'YOUR_GOOGLE_MAPS_API_KEY') {
-        document.getElementById('map').style.display = 'none';
-        document.getElementById('map-status').textContent = 'Karte nicht verfügbar – Google Maps API Key fehlt.';
-        return;
-      }
-      var s = document.createElement('script');
-      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + window.GOOGLE_MAPS_API_KEY + '&callback=initMap&loading=async';
-      s.async = true; s.defer = true;
-      document.head.appendChild(s);
-    })();
-  </script>
 </body>
 </html>
