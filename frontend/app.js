@@ -99,18 +99,21 @@
     const catHeaders = CATEGORIES.map(c => `<th class="col-score">${c.label}</th>`).join('');
 
     const rows = sorted.map((h, i) => {
-      const final    = parseFloat(h.final_score);
-      const finalStr = isNaN(final) ? '–' : final.toFixed(1);
+      const final      = parseFloat(h.final_score);
+      const finalStr   = isNaN(final) ? '–' : final.toFixed(1);
       const finalColor = scoreHex(final);
-      const catCells = CATEGORIES.map(c => {
+      const catCells   = CATEGORIES.map(c => {
         const v = parseFloat(h[c.key]);
         const d = isNaN(v) ? '–' : v.toFixed(1);
         return `<td class="col-score" style="${scoreStyle(v, 10)}">${d}</td>`;
       }).join('');
+      const ort = h.ort ? `<span class="hotel-location">${escHtml(h.ort)}</span>` : '';
       return `<tr class="${i % 2 === 0 ? 'row-even' : 'row-odd'}">
         <td class="col-rank">${i + 1}</td>
-        <td class="col-name"><span class="hotel-name">${escHtml(h.hotelname)}</span></td>
-        <td class="col-location">${escHtml(h.ort || '–')}</td>
+        <td class="col-name">
+          <span class="hotel-name">${escHtml(h.hotelname)}</span>
+          ${ort}
+        </td>
         ${catCells}
         <td class="col-final"><span class="score-badge-cell" style="background:${finalColor}">${finalStr}</span></td>
       </tr>`;
@@ -122,7 +125,6 @@
           <tr>
             <th class="col-rank">#</th>
             <th class="col-name">Hotel</th>
-            <th class="col-location">Ort</th>
             ${catHeaders}
             <th class="col-final">Score</th>
           </tr>

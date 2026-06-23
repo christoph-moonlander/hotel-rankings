@@ -1,10 +1,50 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hotel Rankings by Christoph Teufel</title>
-  <meta name="description" content="Persönliche Hotelbewertungen von Christoph Teufel – eine kuratierte Sammlung außergewöhnlicher Hotels weltweit." />
+
+  <!-- Primary SEO -->
+  <title>Hotel Rankings by Christoph Teufel – Persönliche Hotelbewertungen</title>
+  <meta name="description" content="Persönliche Hotelbewertungen von Christoph Teufel: 50+ Hotels bewertet nach Ambiente, Room, Dining, Service, Spa, Quietness und It-Factor. Karte und Ranking auf einen Blick." />
+  <meta name="author" content="Christoph Teufel" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hotel-rankings.moonlander.group/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:locale"      content="de_DE" />
+  <meta property="og:title"       content="Hotel Rankings by Christoph Teufel" />
+  <meta property="og:description" content="Persönliche Hotelbewertungen nach 7 Kriterien – mit interaktiver Karte und vollständigem Ranking." />
+  <meta property="og:url"         content="https://hotel-rankings.moonlander.group/" />
+  <meta property="og:site_name"   content="Hotel Rankings by Christoph Teufel" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="Hotel Rankings by Christoph Teufel" />
+  <meta name="twitter:description" content="Persönliche Hotelbewertungen nach 7 Kriterien – mit interaktiver Karte und vollständigem Ranking." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Hotel Rankings by Christoph Teufel",
+    "url": "https://hotel-rankings.moonlander.group/",
+    "description": "Persönliche Hotelbewertungen von Christoph Teufel nach den Kriterien Ambiente, Room, Dining, Service, Spa/Fitness, Quietness und It-Factor.",
+    "author": {
+      "@type": "Person",
+      "name": "Christoph Teufel",
+      "url": "https://moonlander.group/ueber-uns/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "moonlander.group",
+      "url": "https://moonlander.group"
+    },
+    "inLanguage": "de"
+  }
+  </script>
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,7 +61,7 @@
   <!-- ── Top Bar ──────────────────────────────────────────────────── -->
   <header class="top-bar px-6 md:px-16 py-4 flex items-center justify-between">
     <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Hotel Rankings</span>
-    <span class="text-xs text-gray-400">by Christoph Teufel</span>
+    <a href="https://moonlander.group/ueber-uns/" class="text-xs text-gray-400 hover:text-gray-700 transition-colors" rel="author">by Christoph Teufel</a>
   </header>
 
   <!-- ── Hero ─────────────────────────────────────────────────────── -->
@@ -54,13 +94,13 @@
   </section>
 
   <!-- ── Map ─────────────────────────────────────────────────────── -->
-  <section class="px-6 md:px-16 pb-10" id="map-section">
-    <div id="map"></div>
+  <section class="px-6 md:px-16 pb-10" id="map-section" aria-label="Hotelstandorte auf der Karte">
+    <div id="map" role="application" aria-label="Interaktive Karte mit Hotel-Pins"></div>
     <p id="map-status" class="text-xs text-gray-400 mt-2 text-center"></p>
   </section>
 
   <!-- ── Filter ───────────────────────────────────────────────────── -->
-  <section class="px-6 md:px-16 pb-8">
+  <section class="px-6 md:px-16 pb-8" aria-label="Bewertungsfilter">
     <div class="flex flex-wrap gap-2 items-center">
       <span class="text-xs uppercase tracking-widest text-gray-400 mr-2 font-medium">Filter:</span>
       <button class="filter-pill active" data-filter="all">Alle</button>
@@ -71,8 +111,8 @@
     </div>
   </section>
 
-  <!-- ── Hotel Grid ────────────────────────────────────────────────── -->
-  <section class="px-6 md:px-16 pb-20">
+  <!-- ── Hotel Table ───────────────────────────────────────────────── -->
+  <section class="px-6 md:px-16 pb-20" aria-label="Hotel-Rangliste">
     <div id="loading" class="text-center py-20 text-gray-400 text-sm tracking-widest uppercase">
       Lade Hotels…
     </div>
@@ -89,7 +129,8 @@
   <footer class="border-t border-gray-200 px-6 md:px-16 py-12 bg-white">
     <div class="max-w-3xl mx-auto text-center space-y-4">
       <p class="text-gray-500 text-sm leading-relaxed">
-        Diese Bewertungen sind eine persönliche Einschätzung und Klassifizierung von Christoph Teufel
+        Diese Bewertungen sind eine persönliche Einschätzung und Klassifizierung von
+        <a href="https://moonlander.group/ueber-uns/" class="underline hover:text-gray-700 transition-colors" rel="author">Christoph Teufel</a>
         und stellen keinerlei international gültige Hotelbewertung dar.
         Ebenso wenig ist dies eine Tourismusinformation.
       </p>

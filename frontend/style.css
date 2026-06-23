@@ -84,8 +84,7 @@ body {
 #hotel-table tbody tr:hover { background: #f3f0eb; }
 
 /* flexible columns */
-.col-name     { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.col-location { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #666; }
+.col-name { max-width: 200px; overflow: hidden; }
 
 /* fixed-width columns */
 .col-rank  { width: 30px; text-align: right; color: #bbb; font-size: 0.7rem; white-space: nowrap; }
@@ -93,8 +92,18 @@ body {
 .col-final { width: 70px; text-align: right; white-space: nowrap; border-left: 1px solid var(--border); }
 
 .hotel-name {
+  display: block;
   font-weight: 500;
   color: #111;
+}
+.hotel-location {
+  display: block;
+  font-size: 0.68rem;
+  color: #aaa;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ── Final score badge ── */
